@@ -7,7 +7,7 @@ Yocto layer that adds DEEPX DX-M1 NPU support to an embedded Linux image: the ke
 | **Yocto release** | `scarthgap` (this branch). Use the branch that matches your Yocto release. |
 | **Target** | 64-bit Arm (`aarch64`) boards with a DX-M1 module |
 | **Verified on** | Renesas RZ/G3E SMARC EVK (Renesas BSP v1.0.0, `MACHINE = "smarc-rzg3e"`) and Raspberry Pi 5 (`MACHINE = "raspberrypi5"`), image `core-image-weston` |
-| **Component set** | dx-driver 2.7.0, dx-rt 3.5.0, dx-stream 3.2.0, dx-yolo26 0.2.0, libonnxruntime 1.20.1 |
+| **Component set** | dx-driver 2.7.0, dx-rt 3.5.0, dx-stream 3.2.1, dx-yolo26 0.2.0, libonnxruntime 1.20.1 |
 | **Start here** | [Quickstart](#quickstart) below, then the [Quick Guide](docs/quick_guide.md) for details and on-target checks |
 | **Licenses** | Per recipe, see [Licenses](#licenses) |
 
@@ -91,7 +91,7 @@ The `LICENSE` field of each recipe is what ends up in your image's license manif
 | :--- | :--- | :--- |
 | `dx-driver` | `GPL-2.0-only` | Kernel modules. Source must be offered with devices you ship. |
 | `dx-rt` | `Proprietary & MIT & BSD-3-Clause` | DEEPX runtime plus third-party code listed in `NOTICE.md` |
-| `dx-stream` | `Proprietary` | |
+| `dx-stream` | `Proprietary & MIT & BSD-2-Clause & MPL-2.0` | DEEPX plugin plus third-party code listed in `THIRD_PARTY_NOTICES` (OC-SORT, lap, Eigen) |
 | `dx-yolo26` | `Proprietary & MIT` | Vendored cxxopts and nlohmann/json (MIT) |
 | `libonnxruntime` | `MIT` | Upstream `LICENSE` and `ThirdPartyNotices.txt` |
 | `libyuv` | `BSD-3-Clause` | |

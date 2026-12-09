@@ -71,7 +71,7 @@ The demo packages (`dx-stream-sample`, `dx-yolo26`, `dx-yolo26-sample`), GStream
 | `libonnxruntime` | Prebuilt ONNX Runtime 1.20.1 for `aarch64`, used by DX-RT |
 | `libyuv` | YUV conversion library, used by DX-Stream |
 
-Older recipe versions are kept in the layer; the newest version of each recipe is used unless you set `PREFERRED_VERSION`.
+Each recipe ships only the version of the current component set; older recipe versions are not kept in the layer.
 
 ## Layer Dependencies
 
@@ -121,3 +121,4 @@ After a build, check `tmp/deploy/licenses/<image>/license.manifest` and keep the
 ## Documentation
 
 * [Quick Guide](docs/quick_guide.md): prerequisites, configuration, build, on-target verification, YOLO26 applications
+* [Release Notes](RELEASE_NOTES.md): changes of the layer per component set

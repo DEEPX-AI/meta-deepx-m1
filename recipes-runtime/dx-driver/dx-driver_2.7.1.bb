@@ -3,14 +3,12 @@ DESCRIPTION = "DEEPX M1 NPU Linux Kernel Drivers"
 HOMEPAGE = "https://deepx.ai"
 # The kernel modules are GPL-2.0: every source file carries
 # "SPDX-License-Identifier: GPL-2.0" and the modules declare MODULE_LICENSE("GPL").
-# At this SRCREV the repository has no GPL text of its own (its top-level LICENSE
-# is still the DEEPX proprietary notice, corrected upstream by DXM1-2903), so the
-# checksum covers the SPDX headers and the GPL-2.0 text shipped with OE-Core.
-# TODO(DXM1-2903): once the upstream fix is merged, bump SRCREV and point
-# LIC_FILES_CHKSUM at the repository's COPYING instead.
+# Since v2.7.1 (DXM1-2903) the repository ships the GPL-2.0 text as COPYING and a
+# GPL-2.0-only LICENSE notice at its top level, one directory above ${S}.
 LICENSE = "GPL-2.0-only"
 LIC_FILES_CHKSUM = " \
-    file://${COMMON_LICENSE_DIR}/GPL-2.0-only;md5=801f80980d171dd6425610833a22dbe6 \
+    file://../COPYING;md5=b234ee4d69f5fce4486a80fdaf4a4263 \
+    file://../LICENSE;md5=87e5ad954a0e8b156cfbfbffc8fe1285 \
     file://Kbuild;beginline=1;endline=1;md5=daad6f7f7a0a286391cd7773ccf79340 \
     file://rt/dxrt_drv.c;beginline=1;endline=1;md5=50d2ba0afecd20f74c12a4bdbcfcfe61 \
     file://pci_deepx/dx_sgdma.c;beginline=1;endline=1;md5=50d2ba0afecd20f74c12a4bdbcfcfe61 \
@@ -23,7 +21,7 @@ PROVIDES:${PN} = "kernel-module-${PN}"
 # Use gitsm:// fetcher to automatically clone with submodules (--recurse-submodules)
 # This is equivalent to: git clone --recurse-submodules git@github.com:DEEPX-AI/dx_rt_npu_linux_driver.git
 SRC_URI = "gitsm://github.com/DEEPX-AI/dx_rt_npu_linux_driver.git;protocol=https;branch=main"
-SRCREV = "6452e7424515655fa79ae8dfdfb1b5245ec88879"
+SRCREV = "815a0383a823e92592a2c0e5016d954ac59f5627"
 S = "${WORKDIR}/git/modules"
 
 EXTRA_OEMAKE = "DEVICE=${DX_DEVICE} \

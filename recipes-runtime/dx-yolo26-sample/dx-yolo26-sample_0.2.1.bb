@@ -1,8 +1,8 @@
 SUMMARY = "DeepX M1 YOLO26 Sample Assets"
 DESCRIPTION = "Sample input images, videos and .dxnn model files for the YOLO26 \
 applications shipped by dx-yolo26. Detection, pose estimation and instance segmentation \
-use the pre-optimized models (top-k selection inside the model), so this bundle needs \
-the *_preopt applications of dx-yolo26 0.2.0 or later."
+use the pre-optimized models (top-k selection inside the model). The images are the \
+ones dx_yolo26 0.2.1 has in its source tree, so this bundle needs dx-yolo26 0.2.1 or later."
 SECTION = "examples"
 LICENSE = "CLOSED"
 
@@ -34,16 +34,20 @@ LICENSE = "CLOSED"
 #                                postprocessing left. The plain yolo26n / yolo26n_pose /
 #                                yolo26n_seg applications are still installed by
 #                                dx-yolo26 but need their own model via -m.
+#   <top>/assets/models/SOURCE.md  source and license of the models (Ultralytics
+#                                YOLO26, AGPL-3.0)
 #   <top>/assets/videos/*        video clips, named as the -v defaults expect:
 #                                  snowboard.mp4            (yolo26n_preopt)
 #                                  dogs.mp4                 (yolo26n_cls, yolo26n_seg_preopt)
 #                                  dance-solo.mov           (yolo26n_pose_preopt)
 #                                  blackbox-city-road.mp4   (yolo26n_depth)
-#   <top>/sample/img/*           still images used when no input option is given:
+#   <top>/sample/img/*           still images used when no input option is given,
+#                                the same files as sample/img of dx_yolo26 0.2.1:
 #                                  sample_street.jpg   (yolo26n_preopt, yolo26n_seg_preopt)
 #                                  sample_dog.jpg      (yolo26n_cls)
 #                                  sample_people.jpg   (yolo26n_pose_preopt)
-#                                  sample_parking.jpg  (yolo26n_depth)
+#                                  sample_road.jpg     (yolo26n_depth)
+#                                  SOURCE.md           source and license notes of the images
 #   <top>/run.sh                 "run.sh <0-4>" runs one application on its video
 #                                clip; POSIX sh, so it needs no bash on the target
 #
@@ -67,8 +71,9 @@ SAMPLE_DEST_DIR = "${sysconfdir}/dx-yolo26-sample"
 inherit allarch
 
 # 3. Runtime Dependencies
-# The assets are useless without the applications that consume them.
-RDEPENDS:${PN} += "dx-yolo26"
+# The assets are useless without the applications that consume them. 0.2.1 or
+# later: that is where the depth application's default image became sample_road.jpg.
+RDEPENDS:${PN} += "dx-yolo26 (>= 0.2.1)"
 # run.sh is POSIX sh (/bin/sh), so no bash dependency is needed. Uncomment if a
 # bash-only script is ever added to the bundle:
 #RDEPENDS:${PN} += "bash"

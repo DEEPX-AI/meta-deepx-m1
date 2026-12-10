@@ -7,7 +7,7 @@ Yocto layer that adds DEEPX DX-M1 NPU support to an embedded Linux image: the ke
 | **Yocto release** | `scarthgap` (this branch). Use the branch that matches your Yocto release. |
 | **Target** | 64-bit Arm (`aarch64`) boards with a DX-M1 module |
 | **Verified on** | Renesas RZ/G3E SMARC EVK (Renesas BSP v1.0.0, `MACHINE = "smarc-rzg3e"`) and Raspberry Pi 5 (`MACHINE = "raspberrypi5"`), image `core-image-weston` |
-| **Component set** | dx-driver 2.7.1, dx-rt 3.5.1, dx-stream 3.2.1, dx-yolo26 0.2.0, libonnxruntime 1.20.1 |
+| **Component set** | dx-driver 2.7.1, dx-rt 3.5.1, dx-stream 3.2.1, dx-yolo26 0.2.1, libonnxruntime 1.20.1 |
 | **Start here** | [Quickstart](#quickstart) below, then the [Quick Guide](docs/quick_guide.md) for details and on-target checks |
 | **Licenses** | Per recipe, see [Licenses](#licenses) |
 

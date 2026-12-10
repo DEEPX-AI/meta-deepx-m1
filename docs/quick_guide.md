@@ -219,8 +219,9 @@ are optional - skip them if the image only needs the runtime.
 /usr/share/dx_yolo26/examples/<category>/<model>/config.json  # postprocess thresholds
 /etc/dx-yolo26-sample/run.sh                                 # demo launcher
 /etc/dx-yolo26-sample/assets/models/*.dxnn                   # models
+/etc/dx-yolo26-sample/assets/models/SOURCE.md                # source and license of the models
 /etc/dx-yolo26-sample/assets/videos/*                        # video clips
-/etc/dx-yolo26-sample/sample/img/*                           # still images
+/etc/dx-yolo26-sample/sample/img/*                           # still images, SOURCE.md
 ```
 
 ### 7.2. Running a Demo
@@ -293,7 +294,7 @@ yolo26n_preopt_async --config /usr/share/dx_yolo26/examples/object_detection/yol
 | `yolo26n_cls_async` | Classification | `yolo26-n-cls_224x224.dxnn` | yes | `sample_dog.jpg` |
 | `yolo26n_pose_preopt_async` | Pose estimation | `pre_optimized_yolo26n-pose.dxnn` | yes | `sample_people.jpg` |
 | `yolo26n_seg_preopt_async` | Instance segmentation | `pre_optimized_yolo26n-seg.dxnn` | yes | `sample_street.jpg` |
-| `yolo26n_depth_async` | Depth estimation | `yolo26-depth-n_768x768.dxnn` | yes | `sample_parking.jpg` |
+| `yolo26n_depth_async` | Depth estimation | `yolo26-depth-n_768x768.dxnn` | yes | `sample_road.jpg` |
 | `yolo26n_async` | Object detection | `yolo26-n-od_640x640.dxnn` | no | `sample_street.jpg` |
 | `yolo26n_pose_async` | Pose estimation | `yolo26-n-pose_640x640.dxnn` | no | `sample_people.jpg` |
 | `yolo26n_seg_async` | Instance segmentation | `yolo26-n-seg_640x640.dxnn` | no | `sample_street.jpg` |

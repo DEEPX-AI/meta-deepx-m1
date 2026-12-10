@@ -18,8 +18,8 @@ LIC_FILES_CHKSUM = " \
 
 # 1. Source Definition
 SRC_URI = "git://github.com/DEEPX-AI/dx_yolo26.git;protocol=https;branch=main"
-# tag: v0.2.0
-SRCREV = "04750a46fc5ec6fb15173421f80b97c30e0e399f"
+# v0.2.1
+SRCREV = "48f17e4f25a6324f1dbe413500b32339d45163fa"
 
 S = "${WORKDIR}/git"
 

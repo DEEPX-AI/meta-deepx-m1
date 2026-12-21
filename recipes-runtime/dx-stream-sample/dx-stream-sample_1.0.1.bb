@@ -1,6 +1,10 @@
 SUMMARY = "DeepX M1 Streaming Sample"
 DESCRIPTION = "Recipe to install sample files with forced root ownership"
 SECTION = "examples"
+# The AI model in the bundle, YoloV5S_PPU.dxnn, is compiled for the DEEPX M1 NPU
+# from the Ultralytics YOLOv5s weights, which are AGPL-3.0. The redistribution
+# terms of the bundle as a whole are not declared yet, hence CLOSED; with CLOSED
+# the AGPL-3.0 model does not show up in the image license manifest.
 LICENSE = "CLOSED"
 
 SRC_URI = "file://dx-stream-sample_1.0.1.tar.gz;unpack=0"

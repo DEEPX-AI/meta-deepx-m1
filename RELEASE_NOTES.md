@@ -1,6 +1,25 @@
 # RELEASE_NOTES
 
+
 Release notes of the `meta-deepx-m1` layer (`scarthgap` branch). They cover the recipes; for the changes inside each component, see the release notes of its own repository (`dx_rt`, `dx_rt_npu_linux_driver`, `dx_stream`, `dx_yolo26`).
+
+## 2026-12-17
+
+**Component set**: dx-driver 2.7.1, dx-rt 3.5.1, dx-stream 3.2.1, dx-yolo26 0.2.1, libonnxruntime 1.20.1
+
+Previous component set (2026-12-09): dx-yolo26 0.2.0.
+
+### 1. Changed
+- **dx-yolo26 0.2.1 is the only dx-yolo26 recipe**: It replaces the 0.2.0 recipe. The default image of `yolo26n_depth_async` is `sample_road.jpg` (was `sample_parking.jpg`). The `LICENSE` field is unchanged.
+- **`README.md` and `docs/quick_guide.md`**: Component set and the default image of `yolo26n_depth_async` follow dx-yolo26 0.2.1.
+- **dx-stream-sample no longer depends on `bash`**: `run.sh` in the sample bundle only contains a `gst-launch-1.0` command line, so the recipe rewrites its `#!/bin/bash` shebang to `#!/bin/sh` at install time and drops `RDEPENDS:${PN} += "bash"`. A recipe comment states that the model in the bundle is compiled from Ultralytics YOLOv5s weights (AGPL-3.0); `LICENSE` is unchanged.
+- **`README.md`, license manifest path**: The path is given as `tmp/deploy/licenses/<MACHINE_ARCH>/<IMAGE_NAME>/license.manifest`, which is where scarthgap writes it (was `tmp/deploy/licenses/<image>/license.manifest`).
+- **`README.md`, `INCOMPATIBLE_LICENSE`**: A note explains that the setting alone is not enough: the image must first be adjusted so that it contains no GPL-3.0 / LGPL-3.0 packages. `core-image-weston`, for example, contains `bash`, `readline`, `dosfstools` and `gnupg`.
+
+### 2. Verification
+- `core-image-weston` built for `MACHINE = "raspberrypi5"` with dx-yolo26 0.2.1; the image license manifest lists it at 0.2.1.
+- `bitbake dx-stream-sample` for `MACHINE = "raspberrypi5"`: the installed `run.sh` starts with `#!/bin/sh` and the only runtime dependency of the package is `/bin/sh`.
+- Not verified for this release: a build with `INCOMPATIBLE_LICENSE` set, and on-target operation.
 
 ## 2026-12-09
 
@@ -36,7 +55,7 @@ Previous component set (2026-11-05): dx-driver 2.7.0, dx-rt 3.5.0, dx-stream 3.2
 
 ### 4. Verification
 - `core-image-weston` built for `MACHINE = "raspberrypi5"` with this component set; the image license manifest matches the `LICENSE` field of every recipe above.
-- Not verified for this release: a build for `smarc-rzg3e`, and on-target operation on either board.
+- Not verified for this release: on-target operation.
 
 ### 5. Known Limitations
 - `dx-stream-sample` and `dx-yolo26-sample` are still `LICENSE = "CLOSED"`. The redistribution terms of the bundled models, videos and images are not declared by this layer; confirm them with DEEPX before putting these packages in a product image.

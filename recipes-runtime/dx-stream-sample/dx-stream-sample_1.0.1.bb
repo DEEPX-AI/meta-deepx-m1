@@ -1,6 +1,10 @@
 SUMMARY = "DeepX M1 Streaming Sample"
 DESCRIPTION = "Recipe to install sample files with forced root ownership"
 SECTION = "examples"
+# The AI model in the bundle, YoloV5S_PPU.dxnn, is compiled for the DEEPX M1 NPU
+# from the Ultralytics YOLOv5s weights, which are AGPL-3.0. The redistribution
+# terms of the bundle as a whole are not declared yet, hence CLOSED; with CLOSED
+# the AGPL-3.0 model does not show up in the image license manifest.
 LICENSE = "CLOSED"
 
 SRC_URI = "file://dx-stream-sample_1.0.1.tar.gz;unpack=0"
@@ -9,8 +13,6 @@ S = "${WORKDIR}"
 
 # Defined installation path
 SAMPLE_DEST_DIR = "/etc/dx-stream-sample"
-
-RDEPENDS:${PN} += "bash"
 
 do_install() {
     # 1. Create the target directory
@@ -24,8 +26,12 @@ do_install() {
     # 3. Explicitly force root ownership just to be safe (Pseudo/Fakeroot handles this)
     chown -R root:root ${D}${SAMPLE_DEST_DIR}
 
-    # 4. Set execution permissions for the script
+    # 4. Set execution permissions for the script. run.sh ships with a
+    # "#!/bin/bash" shebang but only contains a gst-launch-1.0 command line
+    # (POSIX sh), so point it at /bin/sh and avoid a runtime dependency on
+    # bash (GPL-3.0).
     if [ -f ${D}${SAMPLE_DEST_DIR}/run.sh ]; then
+        sed -i -e '1s|^#!/bin/bash$|#!/bin/sh|' ${D}${SAMPLE_DEST_DIR}/run.sh
         chmod +x ${D}${SAMPLE_DEST_DIR}/run.sh
     fi
 }

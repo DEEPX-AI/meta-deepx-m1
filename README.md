@@ -85,7 +85,7 @@ Each recipe ships only the version of the current component set; older recipe ve
 
 ## Licenses
 
-The `LICENSE` field of each recipe is what ends up in your image's license manifest (`tmp/deploy/licenses/`).
+The `LICENSE` field of each recipe is what ends up in your image's license manifest (under `tmp/deploy/licenses/`).
 
 | Recipe | `LICENSE` | Notes |
 | :--- | :--- | :--- |
@@ -112,11 +112,18 @@ ARCHIVER_MODE[src] = "patched"
 COPY_LIC_MANIFEST = "1"
 COPY_LIC_DIRS = "1"
 
-# Only for devices with Secure Boot / locked-down firmware:
+# Only for devices with Secure Boot / locked-down firmware (see the note below):
 # INCOMPATIBLE_LICENSE = "GPL-3.0* LGPL-3.0* AGPL-3.0*"
 ```
 
-After a build, check `tmp/deploy/licenses/<image>/license.manifest` and keep the archived sources from `tmp/deploy/sources/` together with the release.
+After a build, check the license manifest of the image and keep the archived sources from `tmp/deploy/sources/` together with the release. On scarthgap the manifest is at:
+
+```
+tmp/deploy/licenses/<MACHINE_ARCH>/<IMAGE_NAME>/license.manifest
+# e.g. tmp/deploy/licenses/raspberrypi5/core-image-weston-raspberrypi5.rootfs/license.manifest
+```
+
+**Note on `INCOMPATIBLE_LICENSE`:** setting it is not enough by itself. BitBake refuses to build an image that contains a package under an excluded license, and common images do. `core-image-weston`, for example, pulls in `bash`, `readline`, `dosfstools`, `gnupg` and other GPL-3.0 / LGPL-3.0 packages. Before enabling the setting, adjust the image so that these packages are removed or replaced (a custom image recipe, `PACKAGECONFIG` changes, or alternative providers), and use the `license.manifest` of a build without the setting to list what has to go. None of the recipes in this layer declare GPL-3.0, LGPL-3.0 or AGPL-3.0 in their `LICENSE` field, but `dx-stream` and `dx-yolo26` depend on `bash` through `opencv` (the `opencv` package requires `opencv-apps`, which requires `bash`).
 
 ## Documentation
 
